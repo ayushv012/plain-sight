@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plain Sight</title>
+<meta name="description" content="A cinematic piece about open source intelligence: what can be learned from things anyone is allowed to see.">
+<meta name="theme-color" content="#000309">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="globe" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div class="bar top" aria-hidden="true"></div>
+<div class="bar bottom" aria-hidden="true"></div>
+
+<header>
+  <a class="name" href="#top">Plain Sight</a>
+  <nav>
+    <a href="#signals">Signals</a>
+    <a href="#photograph">Photograph</a>
+    <a href="#passes">Passes</a>
+    <a href="#care">Care</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="hero" data-shot="hero">
+    <h1>Plain<br>Sight<i class="cursor" aria-hidden="true"></i></h1>
+    <p>Most of what looks like a secret was posted, broadcast, photographed or filed. Open source intelligence is the work of noticing it.</p>
+    <a class="go" href="#signals">Start looking</a>
+  </section>
+
+  <section id="signals" class="signal" data-shot="air">
+    <div>
+      <h2>Aircraft say where they are</h2>
+      <p>Most airliners broadcast their identity, position and altitude about twice a second, unencrypted, on 1090 MHz. A small antenna on a windowsill can hear them from hundreds of kilometres away.</p>
+    </div>
+  </section>
+  <section class="signal right" data-shot="sea">
+    <div>
+      <h2>Ships do too, until they stop</h2>
+      <p>Large vessels on international voyages must carry a transponder. When one goes quiet in open water and returns days later sitting lower, the gap is the interesting part.</p>
+    </div>
+  </section>
+  <section class="signal" data-shot="orbit">
+    <div>
+      <h2>The whole planet is rephotographed every few days</h2>
+      <p>Europe’s Sentinel-2 satellites image nearly all land at ten metres per pixel, and give the pictures away. The archive reaches back to 2015.</p>
+    </div>
+  </section>
+  <section class="signal right" data-shot="ground">
+    <div>
+      <h2>And everyone is carrying a camera</h2>
+      <p>A dashcam, a holiday video, a planning notice, a company filing. Each one is dull alone. Put four of them side by side and they start to agree with each other.</p>
+    </div>
+  </section>
+
+  <section id="photograph" class="photo" aria-label="Locating a photograph">
+    <div class="pin">
+      <div class="plate">
+        <canvas id="scene" width="2400" height="1350" role="img" aria-label="A backlit valley at low sun: a road lined with poles, a church tower, a road sign and a mountain ridge"></canvas>
+        <svg id="marks" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+      </div>
+      <div class="shade"></div>
+      <div class="caption">
+        <div class="steps"></div>
+        <p class="left"><span id="leftLabel">Area left to search</span><strong id="left">149,000,000 km²</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="passes" class="passes">
+    <div class="intro">
+      <h2>Two passes, five days apart</h2>
+      <p>Drag across the harbour to move between them. The ship on the long berth has gone, and the shadows inside the tanks have grown.</p>
+    </div>
+    <div class="compare">
+      <canvas id="before" width="2000" height="1000" role="img" aria-label="Harbour from above, first pass: a tanker at the berth and nearly full storage tanks"></canvas>
+      <canvas id="after" width="2000" height="1000" role="img" aria-label="The same harbour five days later: the berth is empty and the tank roofs have sunk"></canvas>
+      <i class="line" aria-hidden="true"></i>
+      <span class="tag a">Monday</span><span class="tag b">Saturday</span>
+      <input id="wipe" type="range" min="0" max="100" step="0.1" value="50" aria-label="Compare Monday and Saturday">
+    </div>
+    <p class="note">Many oil tanks have roofs that float on the oil. As a tank empties the roof sinks, and its wall throws a longer shadow across it. Measure the shadow and you know how much oil left on the ship.</p>
+  </section>
+
+  <section id="care" class="care" data-shot="care">
+    <h2>The same tools can find anyone</h2>
+    <div class="rules">
+      <p><b>Be wrong in private.</b> One source is a rumour. Look for the second one before you say a word, and look hardest for the one that disagrees.</p>
+      <p><b>Leave people out of it.</b> The bystander in the frame did not agree to be evidence. Blur the face, the plate and the front door.</p>
+      <p><b>Show your working.</b> If someone else can’t follow your steps and land in the same place, you have an opinion, not a finding.</p>
+    </div>
+  </section>
+</main>
+
+<footer data-shot="end">
+  <p class="big">Look again.</p>
+  <div>
+    <a href="#top">Back to the top</a>
+    <p>A thematic piece. The photograph, harbour, routes and orbits are drawn by code and show no real events. Coastlines from Natural Earth.</p>
+  </div>
+</footer>
+<output id="coords" aria-hidden="true"></output>
+
+<script src="land.js"></script>
+<script src="globe.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
